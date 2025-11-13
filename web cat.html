@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CatPhotoApp - Meow World</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --pink: #ff6b9d;
+        --purple: #c44569;
+        --light: #fdf2f8;
+        --dark: #2d1b3a;
+        --gray: #6c757d;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ffeef8 0%, #f8d7da 100%);
+        color: var(--dark);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(255, 107, 157, 0.2);
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      header {
+        background: linear-gradient(135deg, var(--pink), var(--purple));
+        color: white;
+        text-align: center;
+        padding: 40px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="30" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="70" r="2.5" fill="rgba(255,255,255,0.1)"/></svg>')
+          repeat;
+        animation: sparkle 20s linear infinite;
+      }
+
+      @keyframes sparkle {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        100% {
+          transform: translate(50px, 50px) rotate(360deg);
+        }
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: 3.5em;
+        margin: 0;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 i {
+        margin: 0 15px;
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+      }
+
+      main {
+        padding: 40px;
+      }
+      section {
+        margin-bottom: 50px;
+      }
+      h2 {
+        color: var(--purple);
+        font-size: 2em;
+        margin-bottom: 20px;
+        padding-left: 20px;
+        border-left: 5px solid var(--pink);
+        position: relative;
+      }
+
+      h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 20px;
+        width: 50px;
+        height: 3px;
+        background: var(--pink);
+        border-radius: 2px;
+      }
+
+      h3 {
+        color: var(--pink);
+        font-size: 1.5em;
+        margin: 25px 0 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      h3 i {
+        margin-right: 10px;
+        color: var(--purple);
+      }
+
+      p {
+        font-size: 1.1em;
+        margin: 15px 0;
+        line-height: 1.8;
+        background: var(--light);
+        padding: 15px;
+        border-radius: 15px;
+        border-left: 4px solid var(--pink);
+      }
+
+      a {
+        color: var(--purple);
+        text-decoration: none;
+        font-weight: 600;
+        position: relative;
+        transition: all 0.3s;
+      }
+
+      a::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--pink);
+        transition: width 0.3s;
+      }
+
+      a:hover::after {
+        width: 100%;
+      }
+      a:hover {
+        color: var(--pink);
+      }
+
+      ul,
+      ol {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin: 20px 0;
+        border: 2px dashed #ffe0eb;
+      }
+
+      li {
+        margin: 12px 0;
+        padding: 8px 0;
+        font-size: 1.1em;
+        position: relative;
+        padding-left: 30px;
+      }
+
+      li::before {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.2em;
+      }
+
+      ul li::before {
+        content: "Paw";
+        color: var(--pink);
+      }
+      ol {
+        counter-reset: list;
+      }
+      ol li {
+        counter-increment: list;
+        padding-left: 35px;
+      }
+      ol li::before {
+        content: counter(list) ". Cross";
+        color: var(--purple);
+      }
+
+      figure {
+        margin: 30px 0;
+        text-align: center;
+        background: #fff5f8;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(255, 107, 157, 0.1);
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 18px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 20px 40px rgba(255, 107, 157, 0.3);
+      }
+
+      figcaption {
+        margin-top: 15px;
+        font-style: italic;
+        color: var(--gray);
+        font-size: 1.1em;
+      }
+
+      figcaption em {
+        color: var(--pink);
+        font-weight: 600;
+      }
+      figcaption strong {
+        color: var(--purple);
+        font-weight: 600;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        background: var(--light);
+        color: var(--gray);
+        font-size: 0.95em;
+        border-top: 1px solid #ffe0eb;
+      }
+
+      footer a {
+        color: var(--pink);
+        font-weight: 600;
+      }
+
+      .cat-paw {
+        position: fixed;
+        font-size: 2em;
+        color: rgba(255, 107, 157, 0.3);
+        pointer-events: none;
+        animation: paw 3s ease-out forwards;
+        z-index: 9999;
+      }
+
+      @keyframes paw {
+        0% {
+          opacity: 1;
+          transform: translateY(0) rotate(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-100px) rotate(360deg);
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5em;
+        }
+        .container {
+          border-radius: 15px;
+        }
+        main {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>
+          <i class="fas fa-cat"></i> CatPhotoApp <i class="fas fa-cat"></i>
+        </h1>
+      </header>
+
+      <main>
+        <section>
+          <h2><i class="fas fa-camera"></i> Cat Photos</h2>
+          <p>
+            Everyone loves
+            <a
+              href="https://cdn.freecodecamp.org/curriculum/cat-photo-app/running-cats.jpg"
+              target="_blank"
+            >
+              cute cats
+            </a>
+            online!
+          </p>
+          <p>
+            See more
+            <a target="_blank" href="https://freecatphotoapp.com">cat photos</a>
+            in our gallery.
+          </p>
+          <a href="https://freecatphotoapp.com" target="_blank">
+            <img
+              src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/relaxing-cat.jpg"
+              alt="A cute orange cat lying on its back."
+            />
+          </a>
+        </section>
+
+        <section>
+          <h2><i class="fas fa-list-ul"></i> Cat Lists</h2>
+
+          <h3><i class="fas fa-heart"></i> Things cats love:</h3>
+          <ul>
+            <li>catnip</li>
+            <li>laser pointers</li>
+            <li>lasagna</li>
+          </ul>
+          <figure>
+            <img
+              src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/lasagna.jpg"
+              alt="A slice of lasagna on a plate."
+            />
+            <figcaption>Cats <em>love</em> lasagna.</figcaption>
+          </figure>
+
+          <h3><i class="fas fa-bolt"></i> Top 3 things cats hate:</h3>
+          <ol>
+            <li>flea treatment</li>
+            <li>thunder</li>
+            <li>other cats</li>
+          </ol>
+          <figure>
+            <img
+              src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/cats.jpg"
+              alt="Two tabby kittens sleeping together on a couch."
+            />
+            <figcaption>Cats <strong>hate</strong> other cats.</figcaption>
+          </figure>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          No Copyright -
+          <a href="https://www.freecodecamp.org" target="_blank"
+            >freeCodeCamp.org</a
+          >
+        </p>
+      </footer>
+    </div>
+
+    <!-- Hiệu ứng dấu chân mèo khi click -->
+    <script>
+      document.body.addEventListener("click", function (e) {
+        const paw = document.createElement("div");
+        paw.className = "cat-paw";
+        paw.innerHTML = "Paw";
+        paw.style.left = e.clientX - 15 + "px";
+        paw.style.top = e.clientY - 15 + "px";
+        document.body.appendChild(paw);
+        setTimeout(() => paw.remove(), 3000);
+      });
+    </script>
+  </body>
+</html>
